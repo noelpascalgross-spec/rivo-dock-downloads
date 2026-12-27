@@ -1,0 +1,53 @@
+name: RIVO public signed update
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact staged installer version"
+        required: true
+      sha256:
+        description: "SHA-256 of the approved immutable installer"
+        required: true
+      notes:
+        description: "Release notes"
+        required: false
+        default: "Public RIVO Dock beta update"
+permissions:
+  contents: read
+concurrency:
+  group: rivo-stable-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository_id == '1514339390' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - name: Install distribution signing tool
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends minisign
+      - name: Verify repository and installer, sign manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RIVO_SIGNING_KEY: ${{ secrets.RIVO_STABLE_SIGNING_KEY }}
+          RIVO_VERSION: ${{ inputs.version }}
+          RIVO_SHA256: ${{ inputs.sha256 }}
+          RIVO_NOTES: ${{ inputs.notes }}
+        run: python3 .github/scripts/stable-sign-release.py
+      - name: Commit only the verified manifest to the public channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api repos/noelpascalgross-spec/rivo-dock-downloads --jq '.id == 1514339390 and .private == false and .default_branch == "main"')" == true ]]
+          if git diff --quiet -- latest.json && [[ -z "$(git ls-files --others --exclude-standard -- latest.json)" ]]; then
+            echo "Manifest already published."
+            exit 0
+          fi
+          git add -- latest.json
+          git -c user.name='RIVO Stable Release' -c user.email='rivo-release@users.noreply.github.com' commit -m 'Publish verified stable RIVO Dock manifest'
+          git push origin HEAD:refs/heads/main
