@@ -1,0 +1,35 @@
+name: RIVO stable signing self-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository_id == '1514339390' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends minisign
+      - name: Sign and verify disposable test payload; publish nothing
+        env:
+          RIVO_SIGNING_KEY: ${{ secrets.RIVO_STABLE_SIGNING_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess, tempfile
+          secret = os.environ.pop('RIVO_SIGNING_KEY', '')
+          if not secret: raise SystemExit('Missing dedicated key')
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)
+              key=p/'key.sec'
+              fd=os.open(key, os.O_CREAT|os.O_EXCL|os.O_WRONLY, 0o600)
+              with os.fdopen(fd,'w') as f: f.write(secret.rstrip()+'\n')
+              msg=p/'test.txt'
+              msg.write_text('RIVO stable update key self-test; not an update.')
+              for args in [['-S','-s',str(key),'-m',str(msg)],['-V','-p','signing/stable.pub','-m',str(msg)]]:
+                  r=subprocess.run(['minisign',*args],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=60)
+                  if r.returncode: raise SystemExit('Signing or verification failed')
+          print('PASS: dedicated GitHub secret signs and verifies against the pinned public key. Nothing published.')
+          PY
