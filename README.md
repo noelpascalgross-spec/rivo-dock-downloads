@@ -1,23 +1,23 @@
-# RIVO Dock — Public Beta 1.0.5
+# RIVO Dock — Public Beta 1.0.6
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
-> **Public beta for Windows 11 x64.** Not a finished production release. The interactive desktop, restart, Spotify and real version-to-version automatic-update tests are still pending. Please use the beta with that in mind.
+> **Public beta for Windows 11 x64.** Not a finished production release. The interactive desktop, restart, Spotify and actual automatic-download/relaunch tests on a real desktop are still pending. Please use the beta with that in mind.
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.0.5)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.0.6)
 
 
-[Download RIVO Dock 1.0.5 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.0.5/RIVO_Dock_1.0.5_x64-setup.exe)
+[Download RIVO Dock 1.0.6 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.0.6/RIVO_Dock_1.0.6_x64-setup.exe)
 
-SHA-256: `609f03dd9fe15e717db77ac199134b0d6557bae313140503c0a1ae4e1eb7dcb7`
+SHA-256: `ba436370d45f852c28a27ec81d88dc094b6a48afcfdb85a4cdecaebfc46c128e`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
 
 ## Automatic updates
 
-The public build pins this repository and its dedicated Minisign public key. Automatic updates are enabled by default on clean installation, checked at startup and every 5 minutes, and installed when the desktop has been idle for 2 minutes and the app considers it safe. No GitHub token is required for public updates. The private Insider channel remains separate; an existing private channel configuration continues taking precedence. A token field in advanced update settings is for private feeds only.
+The public build pins this repository and its dedicated Minisign public key. Automatic updates are enabled by default on clean installation, checked at startup and every 5 minutes, and installed when the desktop has been idle for 2 minutes and the app considers it safe. No GitHub token is required for public updates. The private Insider channel remains separate; an existing private channel configuration continues taking precedence. The Stable settings now display that no token is required; Insider settings remain available in the private channel.
 
 The signed manifest verifies the release version, channel, platform, installer name, size and SHA-256. GitHub Actions signs only the explicitly approved installer digest; no private signing key is published. Same-version replacement and downgrades are rejected.
 
@@ -27,10 +27,10 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- Windows CI: archived source verified, 20 passing Rust tests, Windows compilation, original RIVO icon; unattended installation, reinstallation and uninstall checks.
+- Windows CI: archived source verified, 20 passing Rust tests, Windows compilation, original RIVO icon; actual official 1.0.5-to-1.0.6 unattended installer upgrade, profile test-marker preservation, downgrade refusal, reinstall and uninstall checks.
 - Dedicated public key signature self-test.
 - Interactive dock animation, restart/autostart, media controls, RGB and a real update from one released version to another still need testing on Windows 11 PCs.
-- The About screen still contains the legacy “Private build” label in this beta; the active update channel is reported separately in Studio → Updates.
+- The About screen and update settings now show the correct public-channel identity; the changelog follows the current version.
 - Optional provider integrations use original neutral labels/monograms, while locally installed app icons remain available.
 
 ## License and credits
