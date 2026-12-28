@@ -1,4 +1,4 @@
-# RIVO Dock — Public Beta 1.0.7
+# RIVO Dock — Public Beta 1.0.8
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
@@ -6,14 +6,23 @@ RIVO Dock is a customizable Windows desktop dock written in Rust. It combines da
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.0.7)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.0.8)
 
 
-[Download RIVO Dock 1.0.7 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.0.7/RIVO_Dock_1.0.7_x64-setup.exe)
+[Download RIVO Dock 1.0.8 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.0.8/RIVO_Dock_1.0.8_x64-setup.exe)
 
-SHA-256: `fc467f752e45cd24ab695d577caa04f15bcea218a26b8ddf1bd4746ebd74dabc`
+SHA-256: `55c012d408c50e94e854e4dcb9a52a25a687955802218de4e9ca322adbb76f0a`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
+
+## Fluid Experience / Neuerungen
+
+- Control Center: audio devices and volume, measured CPU/GPU/RAM, Windows Wi-Fi and Bluetooth settings, focus toggle; complete existing audio mixer in the Audio tab.
+- RIVO Pulse: real recent audio peak levels over album artwork during playback with sound-wave animations enabled; output meter fallback if there is no matched player session.
+- Search: up to eight recent apps launched from Search and Start favourites, locally stored.
+- Clearer German and English update states and in-app changelog.
+
+**Deutsch:** Neues Control Center mit Audio, CPU/GPU/RAM und WLAN-/Bluetooth-Schnellzugriff; Pulse-Pegelverlauf bei aktiver Wiedergabe; Suche mit zuletzt darüber gestarteten Apps und Favoriten; klarer Download-/Installationsstatus. Bestehende Einstellungen bleiben erhalten.
 
 ## Automatic updates
 
@@ -29,10 +38,10 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- Windows CI: archived source verified, 21 passing Rust tests, Windows compilation, original RIVO icon; actual official 1.0.6-to-1.0.7 unattended installer upgrade, profile test-marker preservation, downgrade refusal, reinstall and uninstall checks.
-- Dedicated public key signature self-test, 5 release protocol tests, and independent verification of the signed 1.0.7 manifest and installer SHA-256.
-- Anonymous production Stable endpoint: real 1.0.7 manifest and installer downloaded without a token; signature, size and SHA-256 verified.
-- Compiled Windows 1.0.7: stale private sync is blocked on Stable, while explicitly configured Insider sync remains available.
+- Windows CI: archived source verified, 50 passing Rust tests (23 portable, 27 targeted native), Windows compilation, original RIVO icon; actual official 1.0.7-to-1.0.8 unattended installer upgrade, profile test-marker preservation, downgrade refusal, reinstall and uninstall checks.
+- 1.0.8 release runner verified the dedicated public signing key and approved installer digest.
+- Independent anonymous production Stable endpoint test: actual 1.0.8 manifest and installer downloaded without a token; signature, size and SHA-256 verified.
+- Historical compiled Windows 1.0.7: stale private sync is blocked on Stable, while explicitly configured Insider sync remains available.
 - Interactive dock animation, restart/autostart, media controls, RGB and a real update from one released version to another still need testing on Windows 11 PCs.
 - Correct public/Insider identity, explanatory override hint, and current changelog.
 - Isolated Windows 1.0.6 migration test: invalid/non-Stable binary rejected, verified installed version unchanged, original configuration backup and disabled private task, repeatable migration; interactive relaunch still pending.
