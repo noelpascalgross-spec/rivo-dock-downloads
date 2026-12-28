@@ -31,6 +31,7 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 - Windows CI: archived source verified, 21 passing Rust tests, Windows compilation, original RIVO icon; actual official 1.0.6-to-1.0.7 unattended installer upgrade, profile test-marker preservation, downgrade refusal, reinstall and uninstall checks.
 - Dedicated public key signature self-test, 5 release protocol tests, and independent verification of the signed 1.0.7 manifest and installer SHA-256.
+- Anonymous production Stable endpoint: real 1.0.7 manifest and installer downloaded without a token; signature, size and SHA-256 verified.
 - Compiled Windows 1.0.7: stale private sync is blocked on Stable, while explicitly configured Insider sync remains available.
 - Interactive dock animation, restart/autostart, media controls, RGB and a real update from one released version to another still need testing on Windows 11 PCs.
 - Correct public/Insider identity, explanatory override hint, and current changelog.
