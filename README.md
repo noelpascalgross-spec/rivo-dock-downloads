@@ -1,4 +1,4 @@
-# RIVO Dock — Public Beta 1.0.8
+# RIVO Dock — Public Beta 1.1.1
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
@@ -6,23 +6,23 @@ RIVO Dock is a customizable Windows desktop dock written in Rust. It combines da
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.0.8)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.1)
 
 
-[Download RIVO Dock 1.0.8 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.0.8/RIVO_Dock_1.0.8_x64-setup.exe)
+[Download RIVO Dock 1.1.1 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.1/RIVO_Dock_1.1.1_x64-setup.exe)
 
-SHA-256: `55c012d408c50e94e854e4dcb9a52a25a687955802218de4e9ca322adbb76f0a`
+SHA-256: `74b34d144d6ba108ddb81b5f7581f5603dda4c7317bde465bbe98847e0f2dc79`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
 
-## Fluid Experience / Neuerungen
+## 1.1.1 — Stage customization
 
-- Control Center: audio devices and volume, measured CPU/GPU/RAM, Windows Wi-Fi and Bluetooth settings, focus toggle; complete existing audio mixer in the Audio tab.
-- RIVO Pulse: real recent audio peak levels over album artwork during playback with sound-wave animations enabled; output meter fallback if there is no matched player session.
-- Search: up to eight recent apps launched from Search and Start favourites, locally stored.
-- Clearer German and English update states and in-app changelog.
+- Keep the existing Spotify video mode as the default Stage background; optionally import a local image instead.
+- Cinema, image fit, clock and history controls; saved preferences and switching back to video mode.
+- Audio activity indication uses measured peaks where available rather than invented samples.
+- Existing dock, control center and media controls remain available.
 
-**Deutsch:** Neues Control Center mit Audio, CPU/GPU/RAM und WLAN-/Bluetooth-Schnellzugriff; Pulse-Pegelverlauf bei aktiver Wiedergabe; Suche mit zuletzt darüber gestarteten Apps und Favoriten; klarer Download-/Installationsstatus. Bestehende Einstellungen bleiben erhalten.
+**Deutsch:** Eigene Bilder im Musikmodus, einstellbare Bilddarstellung, Uhr und Verlauf; der bestehende Spotify-Videomodus bleibt erhalten. Einstellungen werden gespeichert.
 
 ## Automatic updates
 
@@ -38,14 +38,12 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- Windows CI: archived source verified, 50 passing Rust tests (23 portable, 27 targeted native), Windows compilation, original RIVO icon; actual official 1.0.7-to-1.0.8 unattended installer upgrade, profile test-marker preservation, downgrade refusal, reinstall and uninstall checks.
-- 1.0.8 release runner verified the dedicated public signing key and approved installer digest.
-- Independent anonymous production Stable endpoint test: actual 1.0.8 manifest and installer downloaded without a token; signature, size and SHA-256 verified.
-- Historical compiled Windows 1.0.7: stale private sync is blocked on Stable, while explicitly configured Insider sync remains available.
-- Interactive dock animation, restart/autostart, media controls, RGB and a real update from one released version to another still need testing on Windows 11 PCs.
-- Correct public/Insider identity, explanatory override hint, and current changelog.
-- Isolated Windows 1.0.6 migration test: invalid/non-Stable binary rejected, verified installed version unchanged, original configuration backup and disabled private task, repeatable migration; interactive relaunch still pending.
-- Optional provider integrations use original neutral labels/monograms, while locally installed app icons remain available.
+- Windows CI: successful Windows build, 91 passing Rust tests (26 portable, 63 targeted native, 2 audio-source tests).
+- Eight synthetic Stage browser checks passed: video-mode defaults, local-image import/rendering, cinema/history/image-fit/clock controls, responsiveness smoke check, simulated audio peak/source handling, persistence and video switching, invalid image/removal, Escape and repeated hide/resume.
+- Windows installer smoke checks passed: official 1.0.8-to-1.1.1 upgrade, profile preservation, downgrade refusal, reinstall hash and uninstall.
+- The existing public Stable signing workflow passed. Independent anonymous downloads of the signed manifest at its signing commit, the feed installer and the release installer verified both Minisign signatures, SHA-256 and size (16,730,183 bytes). The raw main-branch endpoint may briefly serve an older cached manifest.
+- Real interactive Windows login/restart, Spotify playback/video, physical GPU/audio performance and actual automatic download/relaunch on a user's desktop remain unverified. Synthetic tests are not performance benchmarks. This is a Public Beta.
+- The installer has no Authenticode certificate; the signed update manifest is separate.
 
 ## License and credits
 
