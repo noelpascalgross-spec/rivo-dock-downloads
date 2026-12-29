@@ -1,4 +1,4 @@
-# RIVO Dock — Public Beta 1.1.1
+# RIVO Dock — Public Beta 1.1.3
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
@@ -6,23 +6,26 @@ RIVO Dock is a customizable Windows desktop dock written in Rust. It combines da
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.1)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.3)
 
 
-[Download RIVO Dock 1.1.1 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.1/RIVO_Dock_1.1.1_x64-setup.exe)
+[Download RIVO Dock 1.1.3 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.3/RIVO_Dock_1.1.3_x64-setup.exe)
 
-SHA-256: `74b34d144d6ba108ddb81b5f7581f5603dda4c7317bde465bbe98847e0f2dc79`
+SHA-256: `202111fed87831f1c30ab218fb7045a237aa5bec3ecdc7445b0e0718ea04a3e7`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
 
-## 1.1.1 — Stage customization
+## 1.1.3 — Recovery Guard / Sync Experience
 
-- Keep the existing Spotify video mode as the default Stage background; optionally import a local image instead.
-- Cinema, image fit, clock and history controls; saved preferences and switching back to video mode.
-- Audio activity indication uses measured peaks where available rather than invented samples.
-- Existing dock, control center and media controls remain available.
+Includes all 1.1.2 changes.
 
-**Deutsch:** Eigene Bilder im Musikmodus, einstellbare Bilddarstellung, Uhr und Verlauf; der bestehende Spotify-Videomodus bleibt erhalten. Einstellungen werden gespeichert.
+- Dock weather tile and optional Windows location; manual city selection remains available.
+- Shared measured system-audio FFT for all docks, independent of the Spotify window's monitor.
+- Local Stage images, silent local videos and slideshows per screen; visual profiles and materials.
+- Recovery Guard: bounded restart attempts after an unexpected exit (3/6/12 seconds), with restart-loop and intentional-stop protection.
+- Existing media controls and Stage options remain; direct Spotify Canvas/video behavior on real hardware is not verified.
+
+**Deutsch:** Wetter im Dock, optionale Standortabfrage, gemeinsamer Audiopegel auf allen Bildschirmen, lokale Musikmodus-Hintergründe und Neustartschutz.
 
 ## Automatic updates
 
@@ -38,11 +41,10 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- Windows CI: successful Windows build, 91 passing Rust tests (26 portable, 63 targeted native, 2 audio-source tests).
-- Eight synthetic Stage browser checks passed: video-mode defaults, local-image import/rendering, cinema/history/image-fit/clock controls, responsiveness smoke check, simulated audio peak/source handling, persistence and video switching, invalid image/removal, Escape and repeated hide/resume.
-- Windows installer smoke checks passed: official 1.0.8-to-1.1.1 upgrade, profile preservation, downgrade refusal, reinstall hash and uninstall.
-- The existing public Stable signing workflow passed. Independent anonymous downloads of the signed manifest at its signing commit, the feed installer and the release installer verified both Minisign signatures, SHA-256 and size (16,730,183 bytes). The raw main-branch endpoint may briefly serve an older cached manifest.
-- Real interactive Windows login/restart, Spotify playback/video, physical GPU/audio performance and actual automatic download/relaunch on a user's desktop remain unverified. Synthetic tests are not performance benchmarks. This is a Public Beta.
+- Windows CI: successful Windows build, 118 passing Rust tests, including native, audio-source and recovery policy/event tests; synthetic Stage browser checks passed.
+- Windows installer smoke checks passed: official 1.1.1-to-1.1.3 upgrade, profile preservation, downgrade refusal, reinstall and uninstall.
+- Public Stable signing workflow passed. Anonymous downloads of the manifest at its signing commit, the feed installer and the release installer independently verified both Minisign signatures, SHA-256 and size (16,852,027 bytes). The raw main-branch endpoint may temporarily serve an older cached manifest.
+- Real interactive Windows login/reboot/crash recovery, Spotify playback/video, physical multi-monitor audio/GPU performance and actual automatic update relaunch on a user's desktop remain unverified. Synthetic tests are not performance benchmarks. This is a Public Beta.
 - The installer has no Authenticode certificate; the signed update manifest is separate.
 
 ## License and credits
