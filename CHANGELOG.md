@@ -1,5 +1,26 @@
 # RIVO Dock — Changelog
 
+## 1.1.3 — Recovery Guard / Sync Experience (Public Beta)
+
+Includes all 1.1.2 changes; no separate 1.1.2 public release.
+
+### Added / Neu
+- Dock weather tile and optional Windows location; manual city selection remains available.
+- Shared measured system-audio FFT for all docks, independent of the Spotify window's monitor.
+- Local Stage images, silent local videos and slideshows per screen; visual profiles and materials.
+- Recovery Guard: bounded restart attempts after an unexpected exit (3/6/12 seconds), with restart-loop and intentional-stop protection.
+- Existing media controls and Stage options remain; direct Spotify Canvas/video behavior on real hardware is not verified.
+
+### Verification / Prüfung
+- Windows CI: successful Windows build, 118 passing Rust tests, including native, audio-source and recovery policy/event tests; synthetic Stage browser checks passed.
+- Windows installer smoke checks passed: official 1.1.1-to-1.1.3 upgrade, profile preservation, downgrade refusal, reinstall and uninstall.
+- Public Stable signing workflow passed. Anonymous downloads of the manifest at its signing commit, the feed installer and the release installer independently verified both Minisign signatures, SHA-256 and size (16,852,027 bytes). The raw main-branch endpoint may temporarily serve an older cached manifest.
+- Real interactive Windows login/reboot/crash recovery, Spotify playback/video, physical multi-monitor audio/GPU performance and actual automatic update relaunch on a user's desktop remain unverified. Synthetic tests are not performance benchmarks. This is a Public Beta.
+- The installer has no Authenticode certificate; the signed update manifest is separate.
+- Installer SHA-256: `202111fed87831f1c30ab218fb7045a237aa5bec3ecdc7445b0e0718ea04a3e7`.
+
+[Release and download](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.3)
+
 ## 1.1.1 — Public Beta
 
 ### Added / Neu
