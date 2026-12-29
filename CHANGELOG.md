@@ -1,5 +1,27 @@
 # RIVO Dock — Changelog
 
+## 1.1.5 — Immersive (Public Beta)
+
+### Added and fixed / Neu und behoben
+- Multi-display Stage/rest view with shared media state, per-display local image, silent video and slideshow options, and grouped exit.
+- Optional visual idle mode, separate from the actual Windows lock; peak visualizers, night dimming and work/cinema profiles.
+- Notification grouping, configurable activity duration and chime, open/dismiss actions, count-only activity and configurable Control Center.
+- Readable Glass, system-monitoring and timer widgets, optional Stage weather and DWD district warnings (configured WarnCellID).
+- Background media remains visible across dock focus settings; merged Windows media sessions. The duplicate dock microphone activity capsule is hidden by default; Windows privacy indicators are unchanged.
+- Permission-based weather location, retry/status and manual city selection; no silent default city on denial.
+- Settings, translations, stable token-field visibility and Control Panel search fallback corrected.
+- Support ticket form with explicit consent for optional screenshots. Delivery is disabled until a support endpoint is configured; live Discord forwarding is not deployed.
+
+### Verification / Prüfung
+- QA5: Windows build, 837 regular Rust tests passed, zero failures, 62 ignored; 36 portable Rust tests passed. Eight mocked support checks and three offline release checks passed. Two live DWD tests passed separately.
+- Windows installer smoke passed: official 1.1.3-to-1.1.5 upgrade, profile retention, locked-file rollback, downgrade rejection, reinstall and uninstall. Synthetic Stage checks passed.
+- Public Stable signing workflow passed. Anonymous downloads independently verified the signed manifest at its signing commit, both Minisign signatures, SHA-256 and both public installer downloads (17,017,617 bytes). The raw main-branch endpoint may temporarily serve an older cached manifest.
+- Real interactive Windows login/reboot, physical displays/audio/GPU, Spotify playback/video/minimize, actual location permissions, live Discord delivery and end-to-end update relaunch remain unverified. Synthetic tests are not performance benchmarks.
+- Public Beta for Windows 11 x64; no Authenticode certificate, separate signed update manifest.
+- Installer SHA-256: `1778f369a73f5fedbb8a5674770670a73b7405243089d2f8ca641f03157a8055`.
+
+[Release and download](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.5)
+
 ## 1.1.3 — Recovery Guard / Sync Experience (Public Beta)
 
 Includes all 1.1.2 changes; no separate 1.1.2 public release.
