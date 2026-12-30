@@ -1,4 +1,4 @@
-# RIVO Dock — Public Beta 1.1.5
+# RIVO Dock — Public Beta 1.1.7
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
@@ -6,27 +6,26 @@ RIVO Dock is a customizable Windows desktop dock written in Rust. It combines da
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.5)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.7)
 
 
-[Download RIVO Dock 1.1.5 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.5/RIVO_Dock_1.1.5_x64-setup.exe)
+[Download RIVO Dock 1.1.7 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.7/RIVO_Dock_1.1.7_x64-setup.exe)
 
-SHA-256: `1778f369a73f5fedbb8a5674770670a73b7405243089d2f8ca641f03157a8055`
+SHA-256: `3bfd7da6a1da525a6740b6f98dd7d4d4dca0b8461cc3c4d42a7646f9f6893247`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
 
-## 1.1.5 — Immersive
+## 1.1.7 — Refinement
 
-- Multi-display Stage/rest view with shared media state, per-display local image, silent video and slideshow options, and grouped exit.
-- Optional visual idle mode, separate from the actual Windows lock; peak visualizers, night dimming and work/cinema profiles.
-- Notification grouping, configurable activity duration and chime, open/dismiss actions, count-only activity and configurable Control Center.
-- Readable Glass, system-monitoring and timer widgets, optional Stage weather and DWD district warnings (configured WarnCellID).
-- Background media remains visible across dock focus settings; merged Windows media sessions. The duplicate dock microphone activity capsule is hidden by default; Windows privacy indicators are unchanged.
-- Permission-based weather location, retry/status and manual city selection; no silent default city on denial.
-- Settings, translations, stable token-field visibility and Control Panel search fallback corrected.
-- Support ticket form with explicit consent for optional screenshots. Delivery is disabled until a support endpoint is configured; live Discord forwarding is not deployed.
+- Manual one-click update request even with a game/fullscreen active; verified download/retry, clearer progress and pre-update dock profile protection.
+- Shared multi-display visualizer driven by measured system spectrum or player peak history; adjustable appearance, smoother background/glass effects and wider media tile.
+- Adaptive load effects, process diagnostics and weather refresh improvements.
+- Support relay supports independently tested Discord channel and DM delivery paths in mocks; live relay is not deployed. No bot credentials are bundled in the installer.
+- Existing Stage modes and backgrounds remain available.
 
-**Deutsch:** Musik- und Ruhemodus auf mehreren Bildschirmen, Hintergrundmedien, Benachrichtigungen, Mikrofonanzeige optional, Wetterstandort mit Einwilligung, neue Widgets und Fehlerkorrekturen. Discord-Zustellung ist noch nicht eingerichtet.
+**Deutsch:** Ein-Klick-Update, synchronisierte Musikvisualisierung auf mehreren Bildschirmen, flüssigere Glas- und Hintergrundeffekte, Medienanzeige, Lastanpassung, Wetter und Diagnose. Discord-Zustellung ist noch nicht live.
+
+See the [changelog](CHANGELOG.md) for previous releases.
 
 ## Automatic updates
 
@@ -42,10 +41,10 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- QA5: Windows build, 837 regular Rust tests passed, zero failures, 62 ignored; 36 portable Rust tests passed. Eight mocked support checks and three offline release checks passed. Two live DWD tests passed separately.
-- Windows installer smoke passed: official 1.1.3-to-1.1.5 upgrade, profile retention, locked-file rollback, downgrade rejection, reinstall and uninstall. Synthetic Stage checks passed.
-- Public Stable signing workflow passed. Anonymous downloads independently verified the signed manifest at its signing commit, both Minisign signatures, SHA-256 and both public installer downloads (17,017,617 bytes). The raw main-branch endpoint may temporarily serve an older cached manifest.
-- Real interactive Windows login/reboot, physical displays/audio/GPU, Spotify playback/video/minimize, actual location permissions, live Discord delivery and end-to-end update relaunch remain unverified. Synthetic tests are not performance benchmarks.
+- QA3: Windows build, 840 regular Windows Rust tests passed, zero failures, 62 ignored; 37 portable Rust tests passed. 16 mocked support tests and 3 offline release checks passed. Two live DWD tests passed separately.
+- Windows installer smoke passed: official 1.1.5-to-1.1.7 upgrade, profile marker retention, locked-file rollback, downgrade rejection, reinstall and uninstall. Synthetic Stage checks passed.
+- Public Stable signing workflow [#9](https://github.com/noelpascalgross-spec/rivo-dock-downloads/actions/runs/52663213238) passed. Anonymous downloads independently verified the manifest at its [signing commit](https://github.com/noelpascalgross-spec/rivo-dock-downloads/commit/88d2dfe0490e6c03300b4cf18a2ce5f6993d9eac), both Minisign signatures, SHA-256 and both public installer downloads (17,013,210 bytes). The raw main-branch endpoint was still serving an older cached manifest during verification; it may take a little time to update.
+- Real interactive Windows login/reboot, physical displays/audio/GPU, Spotify playback/video/minimize, gaming focus, actual location permissions, live Discord channel/DM delivery and end-to-end update relaunch remain unverified. Synthetic tests are not performance benchmarks.
 - Public Beta for Windows 11 x64; no Authenticode certificate, separate signed update manifest.
 
 ## License and credits
