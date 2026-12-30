@@ -1,5 +1,26 @@
 # RIVO Dock — Changelog
 
+## 1.1.7 — Refinement (Public Beta)
+
+### Added and fixed / Neu und behoben
+- Manual one-click update request even with a game/fullscreen active; verified download/retry, clearer progress and pre-update dock profile protection.
+- Shared multi-display visualizer driven by measured system spectrum or player peak history; adjustable appearance, smoother background/glass effects and wider media tile.
+- Adaptive load effects, process diagnostics and weather refresh improvements.
+- Support relay supports independently tested Discord channel and DM delivery paths in mocks; live relay is not deployed. No bot credentials are bundled in the installer.
+- Existing Stage modes and backgrounds remain available.
+
+**Deutsch:** Ein-Klick-Update, synchronisierte Musikvisualisierung auf mehreren Bildschirmen, flüssigere Glas- und Hintergrundeffekte, Medienanzeige, Lastanpassung, Wetter und Diagnose. Discord-Zustellung ist noch nicht live.
+
+### Verification / Prüfung
+- QA3: Windows build, 840 regular Windows Rust tests passed, zero failures, 62 ignored; 37 portable Rust tests passed. 16 mocked support tests and 3 offline release checks passed. Two live DWD tests passed separately.
+- Windows installer smoke passed: official 1.1.5-to-1.1.7 upgrade, profile marker retention, locked-file rollback, downgrade rejection, reinstall and uninstall. Synthetic Stage checks passed.
+- Public Stable signing workflow [#9](https://github.com/noelpascalgross-spec/rivo-dock-downloads/actions/runs/52663213238) passed. Anonymous downloads independently verified the manifest at its [signing commit](https://github.com/noelpascalgross-spec/rivo-dock-downloads/commit/88d2dfe0490e6c03300b4cf18a2ce5f6993d9eac), both Minisign signatures, SHA-256 and both public installer downloads (17,013,210 bytes). The raw main-branch endpoint was still serving an older cached manifest during verification; it may take a little time to update.
+- Real interactive Windows login/reboot, physical displays/audio/GPU, Spotify playback/video/minimize, gaming focus, actual location permissions, live Discord channel/DM delivery and end-to-end update relaunch remain unverified. Synthetic tests are not performance benchmarks.
+- Public Beta for Windows 11 x64; no Authenticode certificate, separate signed update manifest.
+- Installer SHA-256: `3bfd7da6a1da525a6740b6f98dd7d4d4dca0b8461cc3c4d42a7646f9f6893247`.
+
+[Release and download](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.7)
+
 ## 1.1.5 — Immersive (Public Beta)
 
 ### Added and fixed / Neu und behoben
