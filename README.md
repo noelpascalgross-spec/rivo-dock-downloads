@@ -1,4 +1,4 @@
-# RIVO Dock — Public Beta 1.1.7
+# RIVO Dock — Public Beta 1.1.8
 
 RIVO Dock is a customizable Windows desktop dock written in Rust. It combines dark glass materials, a mouse-edge reveal, running app shortcuts, Windows media controls and the RIVO Studio settings.
 
@@ -6,24 +6,24 @@ RIVO Dock is a customizable Windows desktop dock written in Rust. It combines da
 
 ## Download
 
-[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.7)
+[Official GitHub Beta Release](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.8)
 
 
-[Download RIVO Dock 1.1.7 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.7/RIVO_Dock_1.1.7_x64-setup.exe)
+[Download RIVO Dock 1.1.8 (Windows x64, EXE)](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/download/v1.1.8/RIVO_Dock_1.1.8_x64-setup.exe)
 
-SHA-256: `3bfd7da6a1da525a6740b6f98dd7d4d4dca0b8461cc3c4d42a7646f9f6893247`
+SHA-256: `228bc8be2443226a8fb6ce960a1bc85d5d1d38ac8e075f8f905868d2f2752b00`
 
 Installation is per user; a clean interactive installation can start RIVO Dock with Windows taskbar replacement, mouse-edge auto-hide, and login autostart. Existing RIVO settings are preserved. Windows may show an unknown-publisher or SmartScreen warning because the installer has **no Authenticode certificate**; RIVO's update signature is a separate mechanism. Verify the source and checksum. Do not ignore unexpected warnings.
 
-## 1.1.7 — Refinement
+## 1.1.8 — Horizon
 
-- Manual one-click update request even with a game/fullscreen active; verified download/retry, clearer progress and pre-update dock profile protection.
-- Shared multi-display visualizer driven by measured system spectrum or player peak history; adjustable appearance, smoother background/glass effects and wider media tile.
-- Adaptive load effects, process diagnostics and weather refresh improvements.
-- Support relay supports independently tested Discord channel and DM delivery paths in mocks; live relay is not deployed. No bot credentials are bundled in the installer.
-- Existing Stage modes and backgrounds remain available.
+- Open and close RIVO Stage independently on each display, or use the existing all-display group mode. Monitor-specific preferences, clock geometry, visualizer, brightness, and local backgrounds remain independent.
+- Music, clock and rest display modes; muted local video, slideshow, and three local visual appearance profiles. Local image colors and smoother track transitions.
+- Shared measured audio snapshots and bounded per-track media requests. Hidden or covered views suspend unnecessary rendering and polling; no fabricated beat. Background media playback and video support retained, subject to real Spotify testing.
+- Preserve explicit manual update intent during an in-flight download, coalesce repeat clicks, retain signed verification and transactional installer. Keep the native Windows taskbar visible if the recovery guardian cannot start.
+- Discord invite in About. Support consent and owner-only delivery paths tested in mocks; the live relay is not deployed. No bot credentials, private channel details or signing secrets included.
 
-**Deutsch:** Ein-Klick-Update, synchronisierte Musikvisualisierung auf mehreren Bildschirmen, flüssigere Glas- und Hintergrundeffekte, Medienanzeige, Lastanpassung, Wetter und Diagnose. Discord-Zustellung ist noch nicht live.
+**Deutsch:** RIVO Stage pro Bildschirm einzeln öffnen und schließen oder alle Bildschirme gemeinsam verwenden. Eigene Hintergründe, Uhr, Visualizer, Ruhemodus und Designprofile je Bildschirm. Gemeinsame gemessene Audiodaten, weniger Arbeit für verdeckte Ansichten, verbesserte Update-Anforderung und Taskleisten-Fallback. Discord-Support bleibt bis zur Live-Prüfung deaktiviert.
 
 See the [changelog](CHANGELOG.md) for previous releases.
 
@@ -41,10 +41,10 @@ If you want the normal Windows taskbar back, use **Ctrl + Alt + Shift + R** or t
 
 ## Tests & known limitations
 
-- QA3: Windows build, 840 regular Windows Rust tests passed, zero failures, 62 ignored; 37 portable Rust tests passed. 16 mocked support tests and 3 offline release checks passed. Two live DWD tests passed separately.
-- Windows installer smoke passed: official 1.1.5-to-1.1.7 upgrade, profile marker retention, locked-file rollback, downgrade rejection, reinstall and uninstall. Synthetic Stage checks passed.
-- Public Stable signing workflow [#9](https://github.com/noelpascalgross-spec/rivo-dock-downloads/actions/runs/52663213238) passed. Anonymous downloads independently verified the manifest at its [signing commit](https://github.com/noelpascalgross-spec/rivo-dock-downloads/commit/88d2dfe0490e6c03300b4cf18a2ce5f6993d9eac), both Minisign signatures, SHA-256 and both public installer downloads (17,013,210 bytes). The raw main-branch endpoint was still serving an older cached manifest during verification; it may take a little time to update.
-- Real interactive Windows login/reboot, physical displays/audio/GPU, Spotify playback/video/minimize, gaming focus, actual location permissions, live Discord channel/DM delivery and end-to-end update relaunch remain unverified. Synthetic tests are not performance benchmarks.
+- QA4: Windows build, 845 regular Rust tests passed (409 app, 422 core, 14 renderer), zero failures; 62 originally ignored tests were excluded from the regular suite. Two live DWD and four read-only native Windows VM tests passed separately (56 other ignored tests remain unexecuted). 43 portable Rust tests, 4 display preference tests, 31 synthetic browser checks, 16 mocked support tests, 3 release-gate checks and 5 offline signature/release checks passed.
+- Six installer smoke assertions passed, including the official 1.1.5-to-1.1.8 upgrade, profile retention, locked-file rollback, preserving an unrelated process, downgrade rejection, reinstall/hash and uninstall.
+- Public Stable signing workflow [#10](https://github.com/noelpascalgross-spec/rivo-dock-downloads/actions/runs/52879117588) passed. Anonymous downloads independently verified the signed manifest at its [signing commit](https://github.com/noelpascalgross-spec/rivo-dock-downloads/commit/4f835783d960ac3550d8339ccd35fb38ebeef2a0), both Minisign signatures, the pinned unchanged public key, and both public installer downloads (17,054,515 bytes; identical SHA-256). The raw main-branch endpoint still served the older valid 1.1.7 manifest during initial verification; CDN propagation may take time.
+- Real interactive Windows login/reboot, physical displays/hotplug/audio/GPU, Spotify playback/video/minimize, gaming focus, actual location permissions, live Discord channel/DM delivery and end-to-end update relaunch remain unverified. Synthetic tests are not physical performance benchmarks.
 - Public Beta for Windows 11 x64; no Authenticode certificate, separate signed update manifest.
 
 ## License and credits
