@@ -1,5 +1,26 @@
 # RIVO Dock — Changelog
 
+## 1.1.8 — Horizon (Public Beta)
+
+### Added and fixed / Neu und behoben
+- Open and close RIVO Stage independently on each display, or use the existing all-display group mode. Monitor-specific preferences, clock geometry, visualizer, brightness, and local backgrounds remain independent.
+- Music, clock and rest display modes; muted local video, slideshow, and three local visual appearance profiles. Local image colors and smoother track transitions.
+- Shared measured audio snapshots and bounded per-track media requests. Hidden or covered views suspend unnecessary rendering and polling; no fabricated beat. Background media playback and video support retained, subject to real Spotify testing.
+- Preserve explicit manual update intent during an in-flight download, coalesce repeat clicks, retain signed verification and transactional installer. Keep the native Windows taskbar visible if the recovery guardian cannot start.
+- Discord invite in About. Support consent and owner-only delivery paths tested in mocks; the live relay is not deployed. No bot credentials, private channel details or signing secrets included.
+
+**Deutsch:** RIVO Stage pro Bildschirm einzeln öffnen und schließen oder alle Bildschirme gemeinsam verwenden. Eigene Hintergründe, Uhr, Visualizer, Ruhemodus und Designprofile je Bildschirm. Gemeinsame gemessene Audiodaten, weniger Arbeit für verdeckte Ansichten, verbesserte Update-Anforderung und Taskleisten-Fallback. Discord-Support bleibt bis zur Live-Prüfung deaktiviert.
+
+### Verification / Prüfung
+- QA4: Windows build, 845 regular Rust tests passed (409 app, 422 core, 14 renderer), zero failures; 62 originally ignored tests were excluded from the regular suite. Two live DWD and four read-only native Windows VM tests passed separately (56 other ignored tests remain unexecuted). 43 portable Rust tests, 4 display preference tests, 31 synthetic browser checks, 16 mocked support tests, 3 release-gate checks and 5 offline signature/release checks passed.
+- Six installer smoke assertions passed, including the official 1.1.5-to-1.1.8 upgrade, profile retention, locked-file rollback, preserving an unrelated process, downgrade rejection, reinstall/hash and uninstall.
+- Public Stable signing workflow [#10](https://github.com/noelpascalgross-spec/rivo-dock-downloads/actions/runs/52879117588) passed. Anonymous downloads independently verified the signed manifest at its [signing commit](https://github.com/noelpascalgross-spec/rivo-dock-downloads/commit/4f835783d960ac3550d8339ccd35fb38ebeef2a0), both Minisign signatures, the pinned unchanged public key, and both public installer downloads (17,054,515 bytes; identical SHA-256). The raw main-branch endpoint still served the older valid 1.1.7 manifest during initial verification; CDN propagation may take time.
+- Real interactive Windows login/reboot, physical displays/hotplug/audio/GPU, Spotify playback/video/minimize, gaming focus, actual location permissions, live Discord channel/DM delivery and end-to-end update relaunch remain unverified. Synthetic tests are not physical performance benchmarks.
+- Public Beta for Windows 11 x64; no Authenticode certificate, separate signed update manifest.
+- Installer SHA-256: `228bc8be2443226a8fb6ce960a1bc85d5d1d38ac8e075f8f905868d2f2752b00`.
+
+[Release and download](https://github.com/noelpascalgross-spec/rivo-dock-downloads/releases/tag/v1.1.8)
+
 ## 1.1.7 — Refinement (Public Beta)
 
 ### Added and fixed / Neu und behoben
